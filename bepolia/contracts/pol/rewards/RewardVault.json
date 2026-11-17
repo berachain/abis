@@ -10,7 +10,33 @@
   },
   {
     "type": "function",
+    "name": "MAX_PRICE_AGE",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "MAX_REWARD_DURATION",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MIN_INCENTIVE_RATE_PCT",
     "inputs": [],
     "outputs": [
       {
@@ -221,6 +247,30 @@
         "name": "",
         "type": "uint256",
         "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getIncentiveRateFloor",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "floor",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "available",
+        "type": "bool",
+        "internalType": "bool"
       }
     ],
     "stateMutability": "view"
@@ -727,6 +777,24 @@
   },
   {
     "type": "function",
+    "name": "setIncentiveRate",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "incentiveRate",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "setMaxIncentiveTokensCount",
     "inputs": [
       {
@@ -940,11 +1008,6 @@
         "internalType": "address"
       },
       {
-        "name": "minIncentiveRate",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
         "name": "manager",
         "type": "address",
         "internalType": "address"
@@ -1119,6 +1182,56 @@
         "type": "address",
         "indexed": false,
         "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "IncentiveRateFloorRecorded",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "floor",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "IncentiveRateUpdated",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "sender",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "incentiveRate",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "oldIncentiveRate",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
       }
     ],
     "anonymous": false
@@ -1547,17 +1660,7 @@
   },
   {
     "type": "error",
-    "name": "AmountLessThanMinIncentiveRate",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "CannotRecoverIncentiveToken",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "CannotRecoverRewardToken",
     "inputs": []
   },
   {
@@ -1583,11 +1686,6 @@
   {
     "type": "error",
     "name": "DepositValueTooHigh",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "DonateAmountLessThanPayoutAmount",
     "inputs": []
   },
   {
@@ -1618,6 +1716,44 @@
   },
   {
     "type": "error",
+    "name": "IncentiveAmountBelowRate",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "IncentiveFloorIsZero",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "IncentiveFloorUnavailable",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "IncentiveRateBelowFloor",
+    "inputs": [
+      {
+        "name": "requiredRate",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "IncentiveRateTooHigh",
     "inputs": []
   },
@@ -1643,11 +1779,6 @@
   },
   {
     "type": "error",
-    "name": "InsufficientIncentiveTokens",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "InsufficientNativeValue",
     "inputs": []
   },
@@ -1668,11 +1799,6 @@
   },
   {
     "type": "error",
-    "name": "InvalidArray",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "InvalidCommissionChangeDelay",
     "inputs": []
   },
@@ -1684,11 +1810,6 @@
   {
     "type": "error",
     "name": "InvalidCredentialsLength",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "InvalidDistribution",
     "inputs": []
   },
   {
@@ -1723,11 +1844,6 @@
   },
   {
     "type": "error",
-    "name": "InvalidMerkleRoot",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "InvalidProof",
     "inputs": []
   },
@@ -1744,11 +1860,6 @@
   {
     "type": "error",
     "name": "InvalidRewardAllocationWeights",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "InvalidRewardClaimDelay",
     "inputs": []
   },
   {
@@ -1813,11 +1924,6 @@
   },
   {
     "type": "error",
-    "name": "MinIncentiveRateIsZero",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "NonTransferable",
     "inputs": []
   },
@@ -1829,11 +1935,6 @@
   {
     "type": "error",
     "name": "NotApprovedSender",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "NotBGT",
     "inputs": []
   },
   {
@@ -1869,11 +1970,6 @@
   {
     "type": "error",
     "name": "NotFactoryVault",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "NotFeeCollector",
     "inputs": []
   },
   {
@@ -1980,11 +2076,6 @@
   {
     "type": "error",
     "name": "RewardCycleNotEnded",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "RewardInactive",
     "inputs": []
   },
   {

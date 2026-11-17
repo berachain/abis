@@ -116,17 +116,7 @@
   },
   {
     "type": "error",
-    "name": "AmountLessThanMinIncentiveRate",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "CannotRecoverIncentiveToken",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "CannotRecoverRewardToken",
     "inputs": []
   },
   {
@@ -156,11 +146,6 @@
   },
   {
     "type": "error",
-    "name": "DonateAmountLessThanPayoutAmount",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "DuplicateReceiver",
     "inputs": [
       {
@@ -174,6 +159,44 @@
     "type": "error",
     "name": "DurationChangeNotAllowed",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "IncentiveAmountBelowRate",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "IncentiveFloorIsZero",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "IncentiveFloorUnavailable",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "IncentiveRateBelowFloor",
+    "inputs": [
+      {
+        "name": "requiredRate",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   },
   {
     "type": "error",
@@ -202,11 +225,6 @@
   },
   {
     "type": "error",
-    "name": "InsufficientIncentiveTokens",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "InsufficientNativeValue",
     "inputs": []
   },
@@ -227,11 +245,6 @@
   },
   {
     "type": "error",
-    "name": "InvalidArray",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "InvalidCommissionChangeDelay",
     "inputs": []
   },
@@ -243,11 +256,6 @@
   {
     "type": "error",
     "name": "InvalidCredentialsLength",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "InvalidDistribution",
     "inputs": []
   },
   {
@@ -277,11 +285,6 @@
   },
   {
     "type": "error",
-    "name": "InvalidMerkleRoot",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "InvalidProof",
     "inputs": []
   },
@@ -298,11 +301,6 @@
   {
     "type": "error",
     "name": "InvalidRewardAllocationWeights",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "InvalidRewardClaimDelay",
     "inputs": []
   },
   {
@@ -367,11 +365,6 @@
   },
   {
     "type": "error",
-    "name": "MinIncentiveRateIsZero",
-    "inputs": []
-  },
-  {
-    "type": "error",
     "name": "NonTransferable",
     "inputs": []
   },
@@ -383,11 +376,6 @@
   {
     "type": "error",
     "name": "NotApprovedSender",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "NotBGT",
     "inputs": []
   },
   {
@@ -423,11 +411,6 @@
   {
     "type": "error",
     "name": "NotFactoryVault",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "NotFeeCollector",
     "inputs": []
   },
   {
@@ -513,11 +496,6 @@
   {
     "type": "error",
     "name": "RewardCycleNotEnded",
-    "inputs": []
-  },
-  {
-    "type": "error",
-    "name": "RewardInactive",
     "inputs": []
   },
   {
